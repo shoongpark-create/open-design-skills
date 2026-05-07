@@ -1,0 +1,193 @@
+{
+  "systemSkillsRoot": "../system/skills",
+  "links": [
+    {
+      "name": "blog-post",
+      "target": "marketing/blog-post"
+    },
+    {
+      "name": "critique",
+      "target": "marketing/critique"
+    },
+    {
+      "name": "dashboard",
+      "target": "marketing/dashboard"
+    },
+    {
+      "name": "dating-web",
+      "target": "marketing/dating-web"
+    },
+    {
+      "name": "digital-eguide",
+      "target": "marketing/digital-eguide"
+    },
+    {
+      "name": "docs-page",
+      "target": "marketing/docs-page"
+    },
+    {
+      "name": "email-marketing",
+      "target": "marketing/email-marketing"
+    },
+    {
+      "name": "eng-runbook",
+      "target": "marketing/eng-runbook"
+    },
+    {
+      "name": "fashion-accessory-lineup",
+      "target": "fashion/fashion-accessory-lineup"
+    },
+    {
+      "name": "fashion-brand-roadmap",
+      "target": "fashion/fashion-brand-roadmap"
+    },
+    {
+      "name": "fashion-color-story",
+      "target": "fashion/fashion-color-story"
+    },
+    {
+      "name": "fashion-concept-board",
+      "target": "fashion/fashion-concept-board"
+    },
+    {
+      "name": "fashion-fabric-board",
+      "target": "fashion/fashion-fabric-board"
+    },
+    {
+      "name": "fashion-fit-system",
+      "target": "fashion/fashion-fit-system"
+    },
+    {
+      "name": "fashion-graphic-direction",
+      "target": "fashion/fashion-graphic-direction"
+    },
+    {
+      "name": "fashion-imc-calendar",
+      "target": "fashion/fashion-imc-calendar"
+    },
+    {
+      "name": "fashion-key-item-sheet",
+      "target": "fashion/fashion-key-item-sheet"
+    },
+    {
+      "name": "fashion-lookbook",
+      "target": "fashion/fashion-lookbook"
+    },
+    {
+      "name": "fashion-new-lineup",
+      "target": "fashion/fashion-new-lineup"
+    },
+    {
+      "name": "fashion-positioning-map",
+      "target": "fashion/fashion-positioning-map"
+    },
+    {
+      "name": "fashion-season-deck",
+      "target": "fashion/fashion-season-deck"
+    },
+    {
+      "name": "fashion-season-strategy",
+      "target": "fashion/fashion-season-strategy"
+    },
+    {
+      "name": "fashion-styling-board",
+      "target": "fashion/fashion-styling-board"
+    },
+    {
+      "name": "finance-report",
+      "target": "marketing/finance-report"
+    },
+    {
+      "name": "gamified-app",
+      "target": "marketing/gamified-app"
+    },
+    {
+      "name": "guizang-ppt",
+      "target": "marketing/guizang-ppt"
+    },
+    {
+      "name": "hr-onboarding",
+      "target": "marketing/hr-onboarding"
+    },
+    {
+      "name": "impeccable",
+      "target": "impeccable"
+    },
+    {
+      "name": "invoice",
+      "target": "marketing/invoice"
+    },
+    {
+      "name": "kanban-board",
+      "target": "marketing/kanban-board"
+    },
+    {
+      "name": "magazine-poster",
+      "target": "marketing/magazine-poster"
+    },
+    {
+      "name": "meeting-notes",
+      "target": "marketing/meeting-notes"
+    },
+    {
+      "name": "mobile-app",
+      "target": "marketing/mobile-app"
+    },
+    {
+      "name": "mobile-onboarding",
+      "target": "marketing/mobile-onboarding"
+    },
+    {
+      "name": "motion-frames",
+      "target": "marketing/motion-frames"
+    },
+    {
+      "name": "pm-spec",
+      "target": "marketing/pm-spec"
+    },
+    {
+      "name": "pricing-page",
+      "target": "marketing/pricing-page"
+    },
+    {
+      "name": "replit-deck",
+      "target": "marketing/replit-deck"
+    },
+    {
+      "name": "saas-landing",
+      "target": "marketing/saas-landing"
+    },
+    {
+      "name": "simple-deck",
+      "target": "marketing/simple-deck"
+    },
+    {
+      "name": "social-carousel",
+      "target": "marketing/social-carousel"
+    },
+    {
+      "name": "sprite-animation",
+      "target": "marketing/sprite-animation"
+    },
+    {
+      "name": "team-okrs",
+      "target": "marketing/team-okrs"
+    },
+    {
+      "name": "tweaks",
+      "target": "marketing/tweaks"
+    },
+    {
+      "name": "web-prototype",
+      "target": "marketing/web-prototype"
+    },
+    {
+      "name": "weekly-update",
+      "target": "marketing/weekly-update"
+    },
+    {
+      "name": "wireframe-sketch",
+      "target": "marketing/wireframe-sketch"
+    }
+  ]
+}
