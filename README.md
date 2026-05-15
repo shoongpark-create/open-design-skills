@@ -1,91 +1,29 @@
-# open-design-skills
+# open-design-skills — archived
 
-Claude Code skills mounted into a project-level `.claude/` directory.
+> **이 리포는 2026-05 모노레포 통합으로 archive 상태입니다.**
+>
+> 모든 스킬은 [`shoongpark-create/open-design`](https://github.com/shoongpark-create/open-design)으로 이전됐습니다. 이 리포가 보유하던 20개 vendored 스킬은 `open-design`의 `skills/vendored/` 아래에 있습니다.
 
-This repo holds two kinds of skills:
+## Migration
 
-1. **Vendored skills** — full skill content checked in under `skills/` (e.g. `canvas-design`, `docx`, `frontend-slides`, `pdf`, `pptx`, `xlsx`, …).
-2. **Linked skills** — symlinks into a sibling `system/skills/` checkout (the [`shoongpark-create/open-design`](https://github.com/shoongpark-create/open-design) repo). The symlinks themselves are **not** committed; they are described in [`skills.manifest.json`](./skills.manifest.json) and regenerated on each clone by `scripts/link.mjs`.
+| 이전 위치 | 새 위치 |
+|---|---|
+| `open-design-skills/skills/<vendored>/` | `open-design/skills/vendored/<vendored>/` |
+| `open-design-skills/skills.manifest.json` | (제거됨 — `open-design/setup.sh`가 대체) |
+| `open-design-skills/scripts/link.mjs` | (제거됨 — `open-design/setup.sh`가 대체) |
 
-## K-fashion migration (2026-05)
+20개 vendored 스킬: `canvas-design`, `docx`, `excalidraw-diagram`, `executive-summary`, `frontend-slides`, `image-prompt-builder`, `interview-analyzer`, `json-canvas`, `md-to-image`, `notebooklm`, `pdf`, `pptx`, `quality-gate`, `simple-ds-design`, `skill-creator`, `supanova`, `supanova-redesign`, `theme-factory`, `web-artifacts-builder`, `xlsx`.
 
-All 46 linked skills (15 fashion + 31 marketing) have been upgraded to a K-fashion business register. Each linked skill ships with the same 4-file layout, so the `link.mjs`-generated symlink resolves to a complete working seed:
-
-```
-<skill>/
-├── SKILL.md                       # Korean-first instruction with optional <artifact> + data-od-id annotations
-├── assets/template.html           # Pretendard Variable seed, K-fashion sample data, --font-display-{romance,play,street,report} tokens
-└── references/
-    ├── layouts.md                 # 2–4 layout variants
-    └── checklist.md               # P0/P1/P2 self-validation
-```
-
-The upgrade is **LLM-agnostic**: each `SKILL.md` describes both the Claude `<artifact>` envelope and the plain HTML code-block fallback for GPT / Gemini / Grok / OpenDesign environments. `data-od-id` is offered as an OpenDesign-only accessory and gracefully degrades to a plain `id` attribute elsewhere.
-
-K-fashion context baked in: BTA (Basic / Trend / Accent), S1–S4 selling periods, QR / SPOT reorder cycles, real brand-tone references (WACKYWILLY · 마뗑킴 · 마르디 메크르디 · 아더에러 · 키르시 · 무신사 스탠다드), Korean apparel-studio org chart (MD실 · 디자인실 · 생산실 · 영업기획실 · 마케팅실 · 이커머스팀), and Korean channel mix (무신사 / 29CM / W컨셉 / 지그재그 / 카페24 자사몰 / 카카오톡 채널).
-
-The English originals are preserved under `system/skills/_archive/2026-05-en-original/` for rollback.
-
-## Layout
-
-```
-.claude/
-├── skills.manifest.json     # which symlinks to create and where they point
-├── scripts/link.mjs         # symlink generator
-├── skills/
-│   ├── canvas-design/       # vendored: real folder, checked in
-│   ├── docx/                # vendored
-│   ├── …                    # other vendored skills
-│   ├── fashion-*  →         # linked: regenerated from manifest (gitignored)
-│   ├── impeccable →         # linked
-│   └── <marketing>* →       # linked (blog-post, dashboard, …)
-└── .gitignore
-```
-
-## Setup on a fresh clone
-
-The linked skills assume a sibling checkout of `open-design`:
-
-```
-<parent>/
-├── .claude/      ← this repo
-└── system/       ← shoongpark-create/open-design
-    └── skills/
-```
+## 팀 사용
 
 ```bash
-git clone https://github.com/shoongpark-create/open-design-skills.git .claude
-cd .claude
-node scripts/link.mjs
+git clone https://github.com/shoongpark-create/open-design.git
+cd open-design
+./setup.sh
 ```
 
-If `system/skills/` lives somewhere else, point at it explicitly:
+이 한 번이면 Claude Code와 Codex CLI 양쪽에 74개 스킬이 모두 마운트됩니다.
 
-```bash
-OD_SYSTEM_SKILLS="/abs/or/relative/path/to/system/skills" node scripts/link.mjs
-```
+## 히스토리
 
-`OD_SYSTEM_SKILLS` is interpreted relative to the `.claude/` directory (the repo root). It overrides `systemSkillsRoot` from the manifest for one run — no file changes.
-
-## Useful flags
-
-```bash
-node scripts/link.mjs --dry-run    # preview, no filesystem changes
-node scripts/link.mjs --force      # replace existing symlinks/folders
-```
-
-The script checks every target exists. If any link is broken (target missing), it exits non-zero and tells you to set `OD_SYSTEM_SKILLS`.
-
-## Adding a new linked skill
-
-1. Add an entry to `skills.manifest.json`:
-   ```json
-   { "name": "fashion-new-thing", "target": "fashion/fashion-new-thing" }
-   ```
-2. Add the same name to `.gitignore` under the symlinks block.
-3. Run `node scripts/link.mjs` to materialize the symlink locally.
-4. Commit the manifest + `.gitignore` change.
-
-## Adding a new vendored skill
-
-Drop the folder under `skills/<name>/` with its `SKILL.md`. Avoid committing `node_modules/`, `.venv/`, `.marknative/` — those are already covered by `.gitignore`.
+이 리포의 git history는 그대로 보존됩니다. 과거 커밋·이슈·PR을 참조할 수 있고, 다만 새 커밋은 받지 않습니다. 모든 신규 기여는 [`open-design`](https://github.com/shoongpark-create/open-design)에 해주세요.
